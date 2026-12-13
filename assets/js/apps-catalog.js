@@ -11,17 +11,19 @@ async function load(){
  ]);
  if(aErr||rErr){host.innerHTML='<p class="app-empty">Could not load applications. Please try again later.</p>';return;}
  if(!apps?.length){host.innerHTML='<p class="app-empty">No applications are published yet.</p>';return;}
- let blockBlastLatest=null;
- if(apps.some(app=>app.github_repo==="skplaystudio/block-blast-android")){
+ const githubLatest={};
+ const repos=["skplaystudio/block-blast-android","skplaystudio/sk-esports-app"];
+ await Promise.all(repos.filter(repo=>apps.some(app=>app.github_repo===repo)).map(async repo=>{
   try{
-   const response=await fetch("https://api.github.com/repos/skplaystudio/block-blast-android/releases/latest",{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
-   if(response.ok){const latest=await response.json();const apk=(latest.assets||[]).find(asset=>asset.name==="app-release.apk");if(apk)blockBlastLatest={version:String(latest.tag_name||"").replace(/^v/i,""),apk_url:apk.browser_download_url,file_size:(apk.size/1048576).toFixed(1)+" MB",release_notes:latest.body||""};}
+   const response=await fetch("https://api.github.com/repos/"+repo+"/releases/latest",{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
+   if(response.ok){const latest=await response.json();const apk=(latest.assets||[]).find(asset=>asset.name==="app-release.apk");if(apk)githubLatest[repo]={version:String(latest.tag_name||"").replace(/^v/i,""),apk_url:apk.browser_download_url,file_size:(apk.size/1048576).toFixed(1)+" MB",release_notes:latest.body||""};}
   }catch{}
- }
+ }));
  host.replaceChildren();
  apps.forEach(app=>{
   let release=releases.find(r=>r.app_id===app.id);
-  if(app.github_repo==="skplaystudio/block-blast-android"&&blockBlastLatest)release={...(release||{}),...blockBlastLatest};
+  // For official GitHub apps, use the actual latest published GitHub Release instead of stale Supabase catalog rows.
+  if(app.github_repo&&githubLatest[app.github_repo])release={...(release||{}),...githubLatest[app.github_repo]};
   const card=document.createElement("article");card.className="app-card";
   const logo=document.createElement("img");logo.className="catalog-app-logo";logo.src=app.logo_url;logo.alt=app.name+" app logo";logo.loading="lazy";logo.onerror=()=>{logo.style.display="none";};
   const tag=document.createElement("div");tag.className="app-tag";tag.textContent=app.category||"ANDROID APPLICATION";
