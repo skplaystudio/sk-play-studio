@@ -7,7 +7,7 @@ if(host&&/^https:\/\//.test(cfg.url||"")&&cfg.anonKey){
   const release=data[0];
   // Never let an older Supabase record overwrite the APK version hardcoded in this page.
   const currentLabel=host.querySelector(".download-version span");
-  const currentVersion=(currentLabel?.textContent||"").replace(/^VERSION\\s+/i,"").trim();
+  const currentVersion=(currentLabel?.textContent||"").replace(/^VERSION\s+/i,"").trim();
   const versionParts=v=>String(v||"0").split(".").map(x=>parseInt(x,10)||0);
   const compareVersions=(a,b)=>{
    const aa=versionParts(a),bb=versionParts(b);
