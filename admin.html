@@ -63,6 +63,49 @@
 .admin-wrap .btn.outline{background:#ffffff08!important;border-color:#526780!important;color:#f4f7fb!important}
 @media(max-width:520px){.admin-wrap{padding-top:34px}.admin-wrap .admin-panel{padding:14px}.admin-wrap .ads-choice-card{min-height:82px}}
 
+
+/* SUPER BLOCK BLAST-style compact dashboard controls */
+.admin-wrap #dashboard{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  align-items:start;
+}
+.admin-wrap #dashboard>.admin-top{grid-column:1/-1;margin:4px 0 8px}
+.admin-wrap #dashboard>details{min-width:0;margin:0!important;align-self:start}
+.admin-wrap #dashboard>details[open]{grid-column:1/-1}
+.admin-wrap #dashboard>details>summary{
+  box-sizing:border-box;
+  min-height:48px;
+  padding:11px 13px!important;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:7px;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:12px!important;
+  line-height:1.25;
+  font-weight:850;
+  list-style:none;
+}
+.admin-wrap #dashboard>details>summary::-webkit-details-marker{display:none}
+.admin-wrap #dashboard>details>summary:after{
+  content:"＋";color:#e8bd62;font-size:19px;line-height:1;flex:0 0 auto
+}
+.admin-wrap #dashboard>details[open]>summary:after{content:"−"}
+.admin-wrap #dashboard>details[open]>summary{border-bottom:1px solid #354961;border-radius:12px 12px 0 0}
+.admin-wrap #dashboard>details>.admin-compact-content,
+.admin-wrap #dashboard>details>div[style*="padding-top"]{padding:10px!important}
+.admin-wrap #dashboard>details>.admin-compact-content>h2{font-size:15px}
+.admin-wrap #dashboard>details .admin-panel{margin:8px 0!important}
+.admin-wrap #dashboard>details .admin-panel>summary{font-size:12px!important;padding:10px!important}
+@media(max-width:520px){
+ .admin-wrap #dashboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .admin-wrap #dashboard>details>summary{min-height:46px;padding:10px!important;font-size:11px!important}
+}
+@media(max-width:350px){.admin-wrap #dashboard{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
