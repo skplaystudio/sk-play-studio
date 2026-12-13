@@ -106,6 +106,40 @@
 }
 @media(max-width:350px){.admin-wrap #dashboard{grid-template-columns:1fr}}
 
+
+/* Final compact dashboard: two-column controls like the SUPER BLOCK BLAST admin. */
+.admin-wrap #dashboard{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:8px!important;
+ align-items:start;
+}
+.admin-wrap #dashboard>.admin-top{grid-column:1/-1!important;margin:4px 0 8px!important}
+.admin-wrap #dashboard>details{
+ min-width:0!important;
+ width:100%;
+ margin:0!important;
+ padding:0!important;
+ border-radius:11px!important;
+ align-self:start;
+}
+.admin-wrap #dashboard>details>summary{
+ min-height:44px!important;
+ padding:9px 11px!important;
+ font-size:11px!important;
+ line-height:1.2!important;
+ border-radius:11px!important;
+ overflow-wrap:anywhere;
+}
+.admin-wrap #dashboard>details[open]{grid-column:1/-1!important}
+.admin-wrap #dashboard>details[open]>summary{border-radius:11px 11px 0 0!important}
+.admin-wrap #dashboard>details>.admin-compact-content,
+.admin-wrap #dashboard>details>div[style*="padding-top"]{padding:9px!important}
+.admin-wrap #dashboard>details .admin-panel{margin:7px 0!important;padding:10px!important}
+.admin-wrap #dashboard>details .admin-panel>summary{padding:9px!important}
+.admin-wrap #dashboard>.admin-compact-section{background:linear-gradient(145deg,#142238,#0d1726)!important}
+@media(max-width:350px){.admin-wrap #dashboard{grid-template-columns:1fr!important}}
+
 </style>
 </head>
 <body>
