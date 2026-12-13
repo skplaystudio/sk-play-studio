@@ -37,7 +37,24 @@ if(!cfg.url||!cfg.anonKey){}else{
   const {data,error}=await db.from("studio_apps").select("*").order("created_at",{ascending:false});if(error){host.textContent="Could not load apps: "+error.message;return;}
   host.replaceChildren();if(!data?.length){host.textContent="No apps saved yet.";return;}
   const select=$("studioReleaseApp");select.replaceChildren();data.forEach(a=>{const o=document.createElement("option");o.value=a.id;o.textContent=a.name;select.append(o);});
-  data.forEach(a=>{const row=document.createElement("div");row.className="admin-post";const info=document.createElement("div"),img=document.createElement("img");img.src=a.logo_url;img.alt="";img.className="admin-preview";img.style.width="64px";img.style.height="64px";img.style.objectFit="contain";const title=document.createElement("strong");title.textContent=a.name;const meta=document.createElement("p");meta.textContent=a.status+" · "+(a.github_repo||"No GitHub repo");info.append(img,title,meta);const actions=document.createElement("div");actions.className="admin-actions";const edit=document.createElement("button");edit.className="btn outline";edit.type="button";edit.textContent="Edit";edit.onclick=()=>{ $("studioAppId").value=a.id;$("studioAppName").value=a.name;$("studioAppCategory").value=a.category||"";$("studioAppDescription").value=a.description||"";$("studioAppLogoUrl").value=a.logo_url;$("studioAppRepo").value=a.github_repo||"";$("studioAppGuide").value=a.guide_url||"";$("studioAppStatus").value=a.status;$("studioAppSave").textContent="Update Application";$("studioAppForm").scrollIntoView({behavior:"smooth",block:"start"});};const del=document.createElement("button");del.className="btn outline";del.type="button";del.textContent="Delete";del.onclick=async()=>{if(!confirm("Delete "+a.name+" and its catalog releases? Existing legacy app pages and app_updates records remain untouched."))return;const {error}=await db.from("studio_apps").delete().eq("id",a.id);if(error){msg("studioAppMessage","Delete failed: "+error.message);return;}loadApps();loadReleases();};actions.append(edit,del);row.append(info,actions);host.append(row);});
+  data.forEach(a=>{const row=document.createElement("div");row.className="admin-post";const info=document.createElement("div"),img=document.createElement("img");img.src=a.logo_url;img.alt="";img.className="admin-preview";img.style.width="64px";img.style.height="64px";img.style.objectFit="contain";const title=document.createElement("strong");title.textContent=a.name;const meta=document.createElement("p");meta.textContent=a.status+" · "+(a.github_repo||"No GitHub repo");info.append(img,title,meta);const actions=document.createElement("div");actions.className="admin-actions";const edit=document.createElement("button");edit.className="btn outline";edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>{ 
+   const form=$("studioAppForm"),manager=$("studioAppManager"),formDetails=form?.closest("details");
+   if(manager)manager.open=true;
+   if(formDetails)formDetails.open=true;
+   $("studioAppId").value=a.id;
+   $("studioAppName").value=a.name||"";
+   $("studioAppCategory").value=a.category||"";
+   $("studioAppDescription").value=a.description||"";
+   $("studioAppLogoUrl").value=a.logo_url||"";
+   $("studioAppLogoFile").value="";
+   $("studioAppRepo").value=a.github_repo||"";
+   $("studioAppGuide").value=a.guide_url||"";
+   $("studioAppStatus").value=a.status||"draft";
+   $("studioAppSave").textContent="Update Application";
+   msg("studioAppMessage","Editing: "+(a.name||"application")+". Change the fields above and tap Update Application.");
+   form?.scrollIntoView({behavior:"smooth",block:"center"});
+   $("studioAppName").focus({preventScroll:true});
+  });const del=document.createElement("button");del.className="btn outline";del.type="button";del.textContent="Delete";del.onclick=async()=>{if(!confirm("Delete "+a.name+" and its catalog releases? Existing legacy app pages and app_updates records remain untouched."))return;const {error}=await db.from("studio_apps").delete().eq("id",a.id);if(error){msg("studioAppMessage","Delete failed: "+error.message);return;}loadApps();loadReleases();};actions.append(edit,del);row.append(info,actions);host.append(row);});
  }
  async function saveRelease(e){
   e.preventDefault();msg("studioReleaseMessage","Saving release…");
