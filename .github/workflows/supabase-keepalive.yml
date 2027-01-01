@@ -1,0 +1,36 @@
+name: Supabase keep alive
+
+# Supabase free projects pause after about 7 days without activity.
+# This job reads one row from a public table every 3 days, so the project stays awake.
+on:
+  schedule:
+    - cron: "17 3 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ping Supabase
+        run: |
+          URL=$(grep -o 'url: *"[^"]*"' assets/js/supabase-config.js | head -1 | cut -d'"' -f2)
+          KEY=$(grep -o 'anonKey: *"[^"]*"' assets/js/supabase-config.js | head -1 | cut -d'"' -f2)
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "Supabase URL or key not found in assets/js/supabase-config.js"; exit 1
+          fi
+          for TABLE in site_links studio_apps site_posts; do
+            CODE=$(curl -s -o /tmp/out.json -w "%{http_code}" \
+              -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+              "$URL/rest/v1/$TABLE?select=*&limit=1")
+            echo "$TABLE -> HTTP $CODE"
+            if [ "$CODE" = "200" ]; then
+              echo "Supabase is awake."; exit 0
+            fi
+          done
+          echo "Supabase did not answer with 200. The project may already be paused: open the Supabase dashboard and press Restore."
+          exit 1
