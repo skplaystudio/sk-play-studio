@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
-Sitemap: https://skplaystudio.github.io/sk-play-studio/sitemap.xml
+Sitemap: https://sk-play-studio.sahidkhanmewati02.workers.dev/sitemap.xml
