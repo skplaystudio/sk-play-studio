@@ -24,6 +24,6 @@ Mobile-first official SK PLAY STUDIO website for its application catalog, downlo
 - Match results are intentionally not connected until public RTDB paths and safe fields are verified.
 - Never publish UTRs, phone numbers, passwords, private wallet balances or other personal data.
 - APK link currently points to the existing SK ESPORTS app releases page.
-- Adsterra placement is only a placeholder comment; no ad scripts are loaded.
+- Ads are added from the admin Ads Manager (Monetag code is pasted there); no ad script is hard-coded in the pages.
 
 This repository is separate from the Flutter app repository.
